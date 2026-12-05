@@ -1,0 +1,505 @@
+/* ============================================================
+   floppy26p — Independent iOS / iPadOS App Studio
+   Design System: Atmospheric Glass (shared with AirReader)
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --sky-canvas: #F3F7FD;
+    --sky-canvas-deep: #E8F1FC;
+    --glass-surface: rgba(255, 255, 255, 0.74);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-specular: rgba(255, 255, 255, 0.94);
+
+    --air-blue: #007AFF;
+    --air-blue-deep: #0056CC;
+
+    --ink-primary: #0B1220;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+
+    --radius-card: 24px;
+    --radius-pill: 999px;
+
+    --glass-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 12px 32px rgba(15, 23, 42, 0.06);
+    --glass-shadow-hover:
+        0 2px 4px rgba(15, 23, 42, 0.05),
+        0 20px 44px rgba(0, 122, 255, 0.11);
+
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+    --container: 920px;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--ink-primary);
+    background-color: var(--sky-canvas);
+    background-image:
+        radial-gradient(ellipse 85% 55% at 50% -12%, rgba(56, 189, 248, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 90% 28%, rgba(0, 122, 255, 0.10), transparent 60%),
+        linear-gradient(180deg, var(--sky-canvas) 0%, var(--sky-canvas-deep) 55%, var(--sky-canvas) 100%);
+    background-attachment: fixed;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--air-blue-deep);
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--air-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    z-index: 200;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.glass {
+    background: var(--glass-surface);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 1px 0 var(--glass-specular),
+        var(--glass-shadow);
+}
+
+/* ============================================================
+   Floating Glass Header
+   ============================================================ */
+
+.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 16px 0;
+}
+
+.masthead__bar {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 14px 8px 20px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    backdrop-filter: blur(24px) saturate(190%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+.masthead__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--ink-primary);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+}
+
+.masthead__mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--air-blue) 0%, #38BDF8 100%);
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.14);
+}
+
+.masthead__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.masthead__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.masthead__link:hover {
+    background: rgba(15, 23, 42, 0.05);
+    color: var(--ink-primary);
+}
+
+/* ============================================================
+   Studio Intro Hero
+   ============================================================ */
+
+.studio-hero {
+    padding: 68px 0 44px;
+}
+
+.studio-hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--air-blue-deep);
+    margin-bottom: 14px;
+}
+
+.studio-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.8vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    font-feature-settings: "palt" 1;
+    max-width: 720px;
+    margin-bottom: 18px;
+}
+
+.studio-hero__lead {
+    font-size: 1.04rem;
+    color: var(--ink-secondary);
+    max-width: 600px;
+    line-height: 1.78;
+}
+
+/* ============================================================
+   Apps Section (Scalable Card Grid)
+   ============================================================ */
+
+.section {
+    padding: 20px 0 60px;
+}
+
+.section__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.section__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.section__count {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.app-card {
+    padding: 28px;
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.app-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 var(--glass-specular),
+        var(--glass-shadow-hover);
+}
+
+.app-card__top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.app-card__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 22.5%;
+    box-shadow: 0 8px 20px rgba(0, 122, 255, 0.24);
+    flex-shrink: 0;
+}
+
+.app-card__name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.app-card__platform {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--air-blue-deep);
+    background: rgba(0, 122, 255, 0.10);
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+}
+
+.app-card__desc {
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+}
+
+.app-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+}
+
+.app-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+/* Future Slot Card (subtle dashed glass) */
+.app-card--upcoming {
+    background: rgba(255, 255, 255, 0.44);
+    border: 1px dashed rgba(15, 23, 42, 0.16);
+    box-shadow: none;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 220px;
+}
+
+.app-card--upcoming:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.app-card--upcoming .app-card__name {
+    font-size: 1.1rem;
+    color: var(--ink-secondary);
+}
+
+.app-card--upcoming .app-card__desc {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn--primary {
+    background: linear-gradient(180deg, #1689FF 0%, var(--air-blue) 100%);
+    color: #FFFFFF;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 18px rgba(0, 122, 255, 0.26);
+}
+
+.btn--primary:hover {
+    background: linear-gradient(180deg, #0E7EFF 0%, var(--air-blue-deep) 100%);
+    transform: translateY(-1px);
+}
+
+.btn--glass {
+    background: rgba(255, 255, 255, 0.84);
+    color: var(--ink-primary);
+    border-color: rgba(15, 23, 42, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn--glass:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   About / Links Card
+   ============================================================ */
+
+.about-card {
+    padding: 30px 32px;
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.about-card__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.about-card__text {
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    max-width: 520px;
+}
+
+.about-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.site-footer {
+    padding: 24px 0 44px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* ============================================================
+   Responsive & Reduced Motion
+   ============================================================ */
+
+@media (max-width: 640px) {
+    .studio-hero {
+        padding: 44px 0 32px;
+    }
+
+    .app-card,
+    .about-card {
+        padding: 22px 20px;
+    }
+
+    .apps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
